@@ -1,17 +1,9 @@
 name: Generate AI RSS Feed
 
 on:
-  schedule:
-    # GitHub opóźnia harmonogramy nawet o kilka godzin, więc zamiast jednej
-    # próby robimy cztery w ciągu nocy (23:15, 0:45, 2:15, 3:45 UTC = 1:15,
-    # 2:45, 4:15, 5:45 czasu polskiego latem). Pierwsza, która realnie
-    # wystartuje, buduje zestaw; pozostałe wychodzą na blokadzie w index.js,
-    # zanim wydadzą jeden token. Minuty przed pełną godziną — kolejka jest
-    # najdłuższa dokładnie o równych godzinach.
-    - cron: '15 23 * * *'
-    - cron: '45 0 * * *'
-    - cron: '15 2 * * *'
-    - cron: '45 3 * * *'
+  # Harmonogram nocny WYŁĄCZONY (oszczędność kosztów API). Aby przywrócić,
+  # dodaj z powrotem blok `schedule:` z cronami 15 23, 45 0, 15 2, 45 3 UTC
+  # (historia: `git log -p -- .github/workflows/generator.yml`).
   workflow_dispatch:
     inputs:
       dry_run:
